@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IIIT Allahabad — Campus Placement Call Script</title>
+  <meta name="description" content="Interactive call script tool for IIIT Allahabad Placement Cell outreach to companies for campus recruitment." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ───────── Background decoration ───────── -->
+  <div class="bg-glow bg-glow--1"></div>
+  <div class="bg-glow bg-glow--2"></div>
+
+  <!-- ───────── App container ───────── -->
+  <div id="app">
+
+    <!-- ──── Header ──── -->
+    <header id="header">
+      <div class="header-brand">
+        <span class="header-logo">IIITA</span>
+        <span class="header-divider"></span>
+        <span class="header-title">Placement Cell — Call Script</span>
+      </div>
+      <div id="stepIndicator" class="step-indicator hidden"></div>
+    </header>
+
+    <!-- ──── Main content area ──── -->
+    <main id="main">
+
+      <!-- ===== SETUP SCREEN ===== -->
+      <section id="setupScreen" class="screen screen--active">
+        <div class="card card--setup">
+          <h1 class="card__heading">Before you call</h1>
+          <p class="card__sub">Fill in the details below. The script will use these to personalize your conversation.</p>
+
+          <form id="setupForm" autocomplete="off">
+            <div class="field">
+              <label for="callerName">Your Name <span class="required">*</span></label>
+              <input type="text" id="callerName" placeholder="e.g. Rahul Sharma" required />
+            </div>
+            <div class="field">
+              <label for="companyName">Company You Are Calling <span class="required">*</span></label>
+              <input type="text" id="companyName" placeholder="e.g. Infosys" required />
+            </div>
+            <div class="field">
+              <label for="hrName">HR / Contact Person Name <span class="tag">optional</span></label>
+              <input type="text" id="hrName" placeholder="e.g. Mr. Verma" />
+            </div>
+            <button type="submit" class="btn btn--primary" id="startBtn">Start Script</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===== SCRIPT SCREEN ===== -->
+      <section id="scriptScreen" class="screen">
+        <div class="card card--script" id="scriptCard">
+          <!-- Populated by JS -->
+          <div id="scriptLabel" class="script-label"></div>
+          <h2 id="scriptHeading" class="script-heading"></h2>
+          <div id="scriptBody" class="script-body"></div>
+
+          <!-- Branch options (shown when step has choices) -->
+          <div id="branchOptions" class="branch-options"></div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-bar" id="navBar">
+          <button class="btn btn--ghost" id="backBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Back
+          </button>
+          <button class="btn btn--primary" id="nextBtn">
+            Next
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== END SCREEN ===== -->
+      <section id="endScreen" class="screen">
+        <div class="card card--end">
+          <h2 class="card__heading">Call Complete</h2>
+          <p class="card__sub">Good job! You have finished the script. You can restart with a new company below.</p>
+          <div class="end-actions">
+            <button class="btn btn--ghost" id="reviewBtn">Review Script</button>
+            <button class="btn btn--primary" id="restartBtn">New Call</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ──── Footer ──── -->
+    <footer id="footer">
+      <p>IIIT Allahabad Placement Cell &mdash; Internal Tool</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
